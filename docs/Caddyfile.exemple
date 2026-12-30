@@ -1,0 +1,8 @@
+# Frontal HTTPS (Caddy obtient le certificat tout seul). Remplace films.example.org par ton nom de domaine,
+# et mets le même dans BOSTREAM_SITE_HOST.
+films.example.org {
+	encode gzip
+	reverse_proxy 127.0.0.1:4173 {
+		flush_interval -1
+	}
+}

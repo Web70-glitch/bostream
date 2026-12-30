@@ -1,0 +1,10 @@
+# Données, comptes et secrets : jamais dans le dépôt.
+data/
+.env
+*.jks
+*.keystore
+keystore.properties
+node_modules/
+target/
+*.log
+*.apk

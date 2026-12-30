@@ -1,0 +1,17 @@
+[package]
+name = "bostream-engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+axum = "0.8.9"
+base64 = "0.23.1"
+fs4 = "1.1.1"
+librqbit = "9.1.0"
+librqbit-core = "9.1.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["full"] }
+tokio-util = { version = "0.7.20", features = ["io"] }
+tower-http = "0.7.1"

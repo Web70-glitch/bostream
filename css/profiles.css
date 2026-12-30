@@ -1,0 +1,108 @@
+/* Qui regarde ? */
+
+.avatar { flex: none; position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: var(--surface-2); font: 700 15px/1 var(--display); color: var(--text); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.avatar b { font-weight: inherit; }
+.avatar--sm { width: 28px; height: 28px; }
+.avatar--xl { width: clamp(96px, 12vw, 148px); height: clamp(96px, 12vw, 148px); font-size: 52px; }
+
+.gate { --tint: 245, 185, 66; position: fixed; inset: 0; z-index: 100; overflow-y: auto; overflow-x: hidden; background: var(--ink); }
+.gate__dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gate__aura { position: fixed; inset: -30%; pointer-events: none; background: radial-gradient(38% 32% at 50% 46%, rgba(var(--tint), .26), transparent 70%), radial-gradient(34% 30% at 22% 18%, rgba(88, 82, 190, .34), transparent 70%), radial-gradient(30% 34% at 82% 84%, rgba(var(--tint), .14), transparent 70%); animation: aura 11s ease-in-out infinite alternate; transition: background .5s; }
+@keyframes aura { from { transform: translate(-3%, 1%) rotate(-4deg); } to { transform: translate(3%, -2%) rotate(5deg) scale(1.08); } }
+.gate__mark { position: absolute; top: 26px; left: 0; right: 0; text-align: center; }
+.gate__in { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 84px 20px 40px; text-align: center; }
+.gate h1 { margin: 0 0 40px; font: 600 clamp(30px, 5vw, 56px)/1.15 var(--display); letter-spacing: -.02em; }
+.gate__word { display: inline-block; overflow: hidden; padding: 0 .04em .08em; vertical-align: bottom; }
+.gate__word i { display: inline-block; font-style: inherit; animation: word .7s cubic-bezier(.2, 1.1, .3, 1) both; animation-delay: calc(var(--n) * 80ms); }
+@keyframes word { from { transform: translateY(110%) rotate(7deg); } }
+
+.gate__list { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(16px, 3.4vw, 44px); margin: 0; padding: 0; list-style: none; max-width: 900px; }
+.who { display: grid; justify-items: center; gap: 14px; padding: 6px; border: 0; background: none; color: var(--muted); font: 700 16px var(--ui); cursor: pointer; animation: bob 5.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.3s); transition: opacity .25s, color .2s, filter .25s; }
+@keyframes bob { 50% { translate: 0 -8px; } }
+.who:hover, .who:focus-visible { animation-play-state: paused; }
+.who__tilt { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%; position: relative; display: block; border-radius: 50%; transform: perspective(520px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .18s ease-out, scale .35s cubic-bezier(.3, 1.8, .5, 1); }
+.who__ring { position: absolute; inset: -7px; border-radius: 50%; background: conic-gradient(from var(--turn), rgba(var(--tint), 0), rgb(var(--tint)) 30%, #fff 42%, rgba(var(--tint), 0) 70%, rgb(var(--tint)) 92%, rgba(var(--tint), 0)); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); opacity: 0; transform: scale(.86); transition: opacity .25s, transform .4s cubic-bezier(.3, 1.8, .5, 1); animation: turn 2.2s linear infinite; }
+.who__tilt .avatar { box-shadow: 0 16px 40px rgba(0, 0, 0, .55); }
+.who__shine { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(58% 50% at var(--mx) var(--my), rgba(255, 255, 255, .5), transparent 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24), inset 0 -14px 24px rgba(0, 0, 0, .35); opacity: .55; transition: opacity .25s; }
+.who:hover, .who:focus-visible { color: var(--text); outline: 0; }
+.who:hover .who__tilt, .who:focus-visible .who__tilt { scale: 1.14; }
+.who:hover .who__ring, .who:focus-visible .who__ring { opacity: 1; transform: none; }
+.who:hover .who__shine { opacity: 1; }
+.who:hover .avatar, .who:focus-visible .avatar { box-shadow: 0 20px 70px rgba(var(--tint), .5); }
+.who:active .who__tilt { scale: 1.02; }
+/* Au doigt, le « survol » reste collé après le toucher : le voile sur les autres profils est réservé à la souris. */
+@media (hover: hover) { .gate__list:has(.who:hover) .who:not(:hover) { opacity: .42; filter: saturate(.4) blur(1px); } }
+.who__name { display: inline-flex; align-items: center; gap: 6px; }
+.who__name .ic { width: 14px; height: 14px; }
+.who__tag { margin-top: -10px; font-size: 11px; font-weight: 800; color: var(--amber); }
+.who__edit { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(8, 9, 16, .55); color: #fff; }
+.who__edit .ic { width: 34px; height: 34px; }
+.who--add .avatar { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22); }
+.who--add .avatar .ic { width: 38px; height: 38px; transition: transform .4s cubic-bezier(.3, 1.8, .5, 1); }
+.who--add:hover .avatar .ic { transform: rotate(90deg) scale(1.2); }
+
+.gate__foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 44px; }
+.gate__list ~ .gate__foot { animation: rise .6s .55s backwards; }
+.gate__error { min-height: 22px; margin: 14px 0 0; color: #ff9d8f; font-weight: 700; }
+
+/* envol */
+.flyer { position: fixed; z-index: 130; pointer-events: none; }
+/* Halo en dégradé rond : une très grande ombre floue laissait voir un carré pendant l’envol (et coûtait cher au téléphone). */
+.flyer::before { content: ''; position: absolute; inset: -55%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--tint), .6) 42%, rgba(var(--tint), .2) 66%, rgba(var(--tint), 0)); }
+.flyer .avatar { width: 100%; height: 100%; box-shadow: 0 16px 34px rgba(0, 0, 0, .45); }
+.flyer__name { position: fixed; left: 0; right: 0; z-index: 130; margin: 0; text-align: center; pointer-events: none; font: italic 600 clamp(30px, 5vw, 60px)/1.1 var(--display); text-shadow: 0 6px 34px rgba(0, 0, 0, .9); transition: opacity .2s, transform .3s; }
+.flyer__name i { display: inline-block; font-style: inherit; animation: letter .5s cubic-bezier(.2, 1.4, .3, 1) both; animation-delay: calc(var(--n) * 32ms + 380ms); }
+.flyer__name.is-gone { opacity: 0; transform: translateY(22px); }
+.shock { position: fixed; z-index: 129; width: 200px; height: 200px; border-radius: 50%; border: 2px solid rgb(var(--tint)); box-shadow: 0 0 40px rgba(var(--tint), .6), inset 0 0 30px rgba(var(--tint), .35); pointer-events: none; }
+
+/* code */
+.pin { display: grid; justify-items: center; }
+.pin .pin__face { margin-bottom: 20px; box-shadow: 0 0 70px rgba(var(--tint), .5); }
+.gate .pin h1 { margin-bottom: 22px; font-size: 30px; }
+.pin__dots { display: flex; gap: 18px; margin-bottom: 26px; }
+.pin__dots i { width: 15px; height: 15px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .4); transition: transform .3s cubic-bezier(.3, 2.2, .5, 1), background .2s, box-shadow .2s; }
+.pin__dots i.is-on { background: rgb(var(--tint)); box-shadow: 0 0 18px rgba(var(--tint), .8); transform: scale(1.3); }
+.pin__dots.is-ok i { background: var(--text); box-shadow: 0 0 22px #fff; }
+.pin__pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; }
+.pin__pad button { width: 72px; height: 72px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); font: 600 26px var(--display); color: var(--text); cursor: pointer; transition: background .15s, scale .15s; }
+.pin__pad button:hover { background: rgba(255, 255, 255, .16); }
+.pin__pad button:active { scale: .88; background: rgba(var(--tint), .5); }
+
+/* créer / modifier */
+.edit { width: min(760px, 100%); }
+.gate .edit h1 { margin-bottom: 24px; font-size: clamp(26px, 4vw, 40px); }
+.edit__top { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; text-align: left; margin-bottom: 20px; }
+.edit__face .avatar { box-shadow: 0 0 70px rgba(var(--tint), .45); }
+.edit__fields { display: grid; gap: 12px; }
+.edit__fields label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.edit__fields small { font-weight: 600; color: var(--dim); }
+.edit input[type="password"], .edit input[name="name"], .picker__search { height: 46px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 14px; background: rgba(255, 255, 255, .05); color: var(--text); font: 600 15px var(--ui); }
+.edit__fields input[name="name"], .edit__fields input[name="pin"] { width: min(280px, 76vw); }
+.switch { display: flex !important; grid-auto-flow: column; align-items: center; gap: 10px !important; min-height: 32px; cursor: pointer; color: var(--text) !important; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch i { flex: none; position: relative; width: 44px; height: 26px; border-radius: 26px; background: rgba(255, 255, 255, .18); transition: background .2s; }
+.switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .3s cubic-bezier(.3, 1.8, .5, 1); }
+.switch input:checked + i { background: var(--amber); }
+.switch input:checked + i::after { transform: translateX(18px); }
+.switch input:focus-visible + i { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+.picker { border-radius: 24px; background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px var(--line); padding: 14px; text-align: left; }
+.picker__bar { display: grid; gap: 10px; margin-bottom: 8px; }
+.picker__search { width: 100%; }
+.picker__chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.picker__chips .pill { flex: none; }
+.picker__body { height: min(330px, 44vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.picker__body h2 { margin: 12px 4px 8px; font: 700 14px var(--ui); color: var(--muted); }
+.picker__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 10px; align-content: start; }
+.picker__grid button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: var(--surface-2); overflow: hidden; cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s; }
+.picker__grid button:hover { transform: scale(1.16); }
+.picker__grid button.is-on { box-shadow: 0 0 0 3px var(--amber); }
+.picker__grid img { width: 100%; height: 100%; object-fit: cover; }
+.btn--danger { color: #ff9d8f; }
+
+@media (max-width: 520px) {
+  .gate__list { gap: 14px; }
+  .pin__pad { grid-template-columns: repeat(3, 66px); }
+  .pin__pad button { width: 66px; height: 66px; }
+}

@@ -1,0 +1,53 @@
+# Bostream : le site, le relais (conversion vidéo) et le moteur de téléchargement.
+# 1. Copie .env.exemple en .env et mets-y un long jeton au hasard.
+# 2. docker compose up -d --build
+# 3. Ouvre http://<adresse-du-serveur>:4173 et lis le code d'installation : docker compose logs bostream
+services:
+  bostream:
+    build: .
+    restart: unless-stopped
+    # IPv4 seulement. Derrière un frontal sur la même machine, mets BOSTREAM_BIND=127.0.0.1 (voir le README).
+    ports: ["${BOSTREAM_BIND:-0.0.0.0}:${BOSTREAM_PORT:-4173}:4173"]
+    environment:
+      BOSTREAM_RELAY_URL: http://relais:4300
+      BOSTREAM_RELAY_TOKEN: ${TOKEN:?Il faut TOKEN dans le fichier .env}
+      # L'adresse par laquelle le relais rappelle le site.
+      BOSTREAM_LAN_URL: http://bostream:4173
+      # Accès depuis Internet (facultatif) : ton nom de domaine, derrière un frontal HTTPS.
+      BOSTREAM_SITE_HOST: ${BOSTREAM_SITE_HOST:-}
+      # Facultatifs : voir le README.
+      BOSTREAM_MEDIA_HOST: ${BOSTREAM_MEDIA_HOST:-}
+      BOSTREAM_SEEDBOX_URL: ${BOSTREAM_SEEDBOX_URL:-}
+      BOSTREAM_EPG_URL: ${BOSTREAM_EPG_URL:-}
+      BOSTREAM_CAST: ${BOSTREAM_CAST:-}
+    volumes: ["donnees:/data"]
+    depends_on: [relais]
+
+  relais:
+    build: ./relais
+    restart: unless-stopped
+    environment:
+      TOKEN: ${TOKEN:?Il faut TOKEN dans le fichier .env}
+      ENGINE_URL: http://engine:4300
+      BOSTREAM_ORIGIN: http://bostream:4173
+    volumes: ["morceaux:/hls", "relais:/app/state"]
+    depends_on: [engine]
+    # Puce vidéo Intel ou AMD (Linux) : conversion bien plus légère. Décommente, et mets le numéro du groupe
+    # « render » de ta machine (getent group render).
+    # devices: ["/dev/dri/renderD128:/dev/dri/renderD128"]
+    # group_add: ["992"]
+
+  engine:
+    build: ./engine
+    restart: unless-stopped
+    environment:
+      TOKEN: ${TOKEN:?Il faut TOKEN dans le fichier .env}
+      KEEP_FREE: ${KEEP_FREE:-20000000000}
+    volumes: ["telechargements:/downloads", "etat:/state"]
+
+volumes:
+  donnees:
+  morceaux:
+  relais:
+  telechargements:
+  etat:
