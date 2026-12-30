@@ -4,6 +4,7 @@
 Application Android : <a href="https://github.com/Web70-glitch/bostream-app">bostream-app</a></p>
 
 <p align="center">
+  <a href="https://github.com/Web70-glitch/bostream/actions/workflows/verif.yml"><img src="https://github.com/Web70-glitch/bostream/actions/workflows/verif.yml/badge.svg" alt="vérifications"></a>
   <img src="https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24">
   <img src="https://img.shields.io/badge/JavaScript-ES2022-B8860B?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript ES2022">
   <img src="https://img.shields.io/badge/Rust-1.99-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust 1.99">
