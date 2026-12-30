@@ -318,7 +318,7 @@
         });
       },
       torrents: function (mine) {
-        put('Téléchargements', '<p class="adm__note">Tous les torrents du compte. Seuls ceux ajoutés par Bostream peuvent être mis en pause ou retirés ; retirer ne supprime pas les fichiers.</p><div class="adm__dl"><span class="spinner"></span></div>');
+        put('Téléchargements', '<p class="adm__note">Tous les torrents du compte. Seuls ceux ajoutés par Bostream peuvent être mis en pause ou retirés. Retirer un torrent du moteur Bostream efface aussi ses fichiers ; sur une seedbox, ils sont gardés.</p><div class="adm__dl"><span class="spinner"></span></div>');
         every(page, 4000, function () {
           if (mine !== run) return null;
           return store.server('downloads').then(function (list) {

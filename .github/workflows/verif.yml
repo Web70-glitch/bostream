@@ -1,0 +1,17 @@
+name: verif
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: for f in server.js srv/*.js js/*.js relais/*.js; do node --check "$f" || exit 1; done
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: TOKEN=verification-verification-verification docker compose build
