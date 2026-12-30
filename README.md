@@ -3,6 +3,17 @@
 <p align="center">Le cinéma à la maison : un site de streaming personnel, auto-hébergé.<br>
 Application Android : <a href="https://github.com/Web70-glitch/bostream-app">bostream-app</a></p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24">
+  <img src="https://img.shields.io/badge/JavaScript-ES2022-B8860B?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript ES2022">
+  <img src="https://img.shields.io/badge/Rust-1.99-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust 1.99">
+  <img src="https://img.shields.io/badge/librqbit-9.1-B7410E?style=flat-square" alt="librqbit 9.1">
+  <img src="https://img.shields.io/badge/axum-0.8-B7410E?style=flat-square" alt="axum 0.8">
+  <img src="https://img.shields.io/badge/hls.js-1.6-555555?style=flat-square" alt="hls.js 1.6">
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose">
+  <img src="https://img.shields.io/badge/licence-AGPL--3.0-663399?style=flat-square" alt="licence AGPL-3.0">
+</p>
+
 > **In short (English).** Self-hosted personal streaming site with profiles, on-the-fly conversion, watch parties, offline
 > downloads and an Android app. You bring your own sources; no content, catalogue or tracker is included or recommended.
 > Interface and documentation are in French. AGPL-3.0.
